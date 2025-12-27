@@ -1,0 +1,422 @@
+:root {
+    --primary-green: #00A14B;
+    --primary-blue: #0060AA;
+    --accent-color: #f7f7f7;
+    --text-color: #333333;
+    --white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.85);
+    --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --font-zh: 'Noto Sans TC', sans-serif;
+    --font-en: 'Outfit', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-zh);
+    color: var(--text-color);
+    background-color: var(--accent-color);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header */
+header {
+    background: var(--white);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 100px;
+    /* Increased from 70px */
+}
+
+.logo {
+    font-family: var(--font-en);
+    font-weight: 700;
+    font-size: 1.5rem;
+    color: var(--primary-blue);
+    letter-spacing: -0.5px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 0;
+    /* Remove gap to make backgrounds touch */
+    height: 100%;
+}
+
+nav>ul>li {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+nav a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    padding: 0 25px;
+    /* Increase padding */
+    height: 100%;
+    font-size: 1.1rem;
+}
+
+nav a:hover {
+    color: var(--primary-green);
+}
+
+/* Active State (Blue Background) */
+nav>ul>li.active>a {
+    background-color: var(--primary-green);
+    /* Using Green as active based on typical FamilyMart branding, or User said Blue? User said Blue. */
+    background-color: var(--primary-green);
+    /* Wait, user request said "按下後背景會變藍色" (turn blue). Let's use blue but maybe check the image again? The image shows green active in one, but red box was around nav. I will follow user text: Blue. */
+    background-color: var(--primary-blue);
+    color: var(--white);
+}
+
+/* Dropdown Menu */
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: var(--white);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 600px;
+    /* Mega menu width */
+    padding: 20px;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    z-index: 1000;
+    border-top: 5px solid var(--primary-green);
+}
+
+nav>ul>li.active .dropdown-menu {
+    display: grid;
+}
+
+.dropdown-item {
+    font-size: 0.9rem;
+    color: #555;
+    padding: 5px 0;
+    cursor: pointer;
+}
+
+.dropdown-item:hover {
+    color: var(--primary-blue);
+    font-weight: bold;
+}
+
+/* Main Banner */
+.main-banner {
+    width: 1065px;
+    max-width: 100%;
+    height: 450px;
+    margin: 0 auto 30px;
+    background-color: var(--white);
+    overflow: hidden;
+}
+
+@media (max-width: 1065px) {
+    .main-banner {
+        height: auto;
+        aspect-ratio: 1065 / 450;
+    }
+}
+
+.banner-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Mobile Menu Toggle */
+.mobile-menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 10px;
+}
+
+.bar {
+    display: block;
+    width: 25px;
+    height: 3px;
+    background-color: var(--primary-blue);
+    margin: 5px 0;
+    transition: 0.3s;
+}
+
+@media (max-width: 900px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+
+    nav.main-nav ul {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 100px;
+        /* Header height */
+        left: 0;
+        width: 100%;
+        background-color: var(--white);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        height: auto;
+        z-index: 999;
+    }
+
+    nav.main-nav ul.active {
+        display: flex;
+    }
+
+    nav>ul>li {
+        width: 100%;
+        height: auto;
+        border-bottom: 1px solid #eee;
+    }
+
+    nav a {
+        padding: 15px 20px;
+        height: auto;
+    }
+
+    /* Mobile Dropdown Fixes */
+    .dropdown-menu {
+        position: static;
+        width: 100%;
+        box-shadow: none;
+        border-top: none;
+        padding: 10px 30px;
+        background-color: #f9f9f9;
+        grid-template-columns: repeat(2, 1fr);
+        /* 2 cols on mobile */
+    }
+}
+
+/* Service Quick Links Section */
+.service-quick-links {
+    padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.service-list {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    /* 8 items in a row */
+    gap: 15px;
+    list-style: none;
+}
+
+@media (max-width: 900px) {
+    .service-list {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+.service-item {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background: var(--white);
+    transition: all 0.2s;
+    text-align: center;
+    aspect-ratio: 1 / 1;
+    /* Make them square */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.service-item:hover {
+    border-color: var(--primary-green);
+    transform: translateY(-3px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.service-link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    color: #555;
+    width: 100%;
+    height: 100%;
+}
+
+.service-icon {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: #888;
+}
+
+.service-item:hover .service-icon {
+    color: var(--primary-green);
+}
+
+.service-text {
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* Highlight first item */
+.service-item.highlight {
+    background-color: var(--primary-green);
+    border-color: var(--primary-green);
+}
+
+.service-item.highlight .service-link {
+    color: var(--white);
+}
+
+.service-item.highlight .service-icon {
+    color: var(--white);
+}
+
+/* Content Split Layout */
+.content-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding-bottom: 50px;
+}
+
+@media (max-width: 768px) {
+    .content-split {
+        grid-template-columns: 1fr;
+    }
+}
+
+.section-header {
+    font-size: 1.25rem;
+    font-weight: bold;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+    border-bottom: 2px solid #eee;
+    padding-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.header-icon {
+    color: var(--primary-blue);
+    font-size: 0.8em;
+}
+
+/* Video Section */
+.video-section {
+    background: var(--white);
+    padding: 20px;
+    border: 1px solid #ddd;
+    /* Simulate the red box structure roughly */
+}
+
+.video-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 1px solid #ccc;
+    position: relative;
+    cursor: pointer;
+}
+
+.video-placeholder {
+    text-align: center;
+    color: #666;
+}
+
+.play-button {
+    font-size: 3rem;
+    color: var(--primary-blue);
+    margin-bottom: 10px;
+    transition: transform 0.2s;
+}
+
+.video-container:hover .play-button {
+    transform: scale(1.1);
+}
+
+/* News Section */
+.news-section {
+    background: var(--white);
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+.news-list {
+    list-style: none;
+}
+
+.news-list li {
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+}
+
+.news-list li:last-child {
+    border-bottom: none;
+}
+
+.tag {
+    display: inline-block;
+    padding: 2px 8px;
+    color: var(--white);
+    font-size: 0.8rem;
+    border-radius: 4px;
+    white-space: nowrap;
+}
+
+.tag-blue {
+    background-color: #0099cc;
+}
+
+.news-list a {
+    text-decoration: none;
+    color: #444;
+    transition: color 0.2s;
+}
+
+.news-list a:hover {
+    color: var(--primary-blue);
+    text-decoration: underline;
+}
+
+/* Footer */
+footer {
+    background: #333;
+    color: #fff;
+    padding: 20px 0;
+    text-align: center;
+    margin-top: auto;
+}

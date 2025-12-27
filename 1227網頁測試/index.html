@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全家網站大改造專案</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Outfit:wght@400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                FamilyMart
+            </div>
+            <button class="mobile-menu-toggle" aria-label="Toggle Menu">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </button>
+            <nav class="main-nav">
+                <ul>
+                    <li class="has-dropdown">
+                        <a href="#">首頁</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item">回首頁</div>
+                            <div class="dropdown-item">品牌故事</div>
+                            <div class="dropdown-item">企業願景</div>
+                            <div class="dropdown-item">永續發展</div>
+                        </div>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="#">最新消息</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item">最新活動</div>
+                            <div class="dropdown-item">優惠情報</div>
+                            <div class="dropdown-item">新品上市</div>
+                            <div class="dropdown-item">中獎名單</div>
+                        </div>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="#" id="product-link">商品介紹</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item">Let's Café</div>
+                            <div class="dropdown-item">Let's Tea</div>
+                            <div class="dropdown-item">Fami!ce</div>
+                            <div class="dropdown-item">酷繽沙</div>
+                            <div class="dropdown-item">全家烘焙</div>
+                            <div class="dropdown-item">minimore</div>
+                            <div class="dropdown-item">Let's Café PLUS</div>
+                            <div class="dropdown-item">金飯糰</div>
+                            <div class="dropdown-item">夯番薯</div>
+                            <div class="dropdown-item">uno pasta</div>
+                            <div class="dropdown-item">健康志向</div>
+                            <div class="dropdown-item">植覺生活</div>
+                            <div class="dropdown-item">媽媽煮藝</div>
+                            <div class="dropdown-item">SOHOT炎選</div>
+                            <div class="dropdown-item">馬尚煮</div>
+                            <div class="dropdown-item">Fami煮煮</div>
+                        </div>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="#">店舖查詢</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item">店舖搜尋</div>
+                            <div class="dropdown-item">服務項目</div>
+                            <div class="dropdown-item">特殊店舖</div>
+                        </div>
+                    </li>
+                    <li class="has-dropdown">
+                        <a href="#">會員專區</a>
+                        <div class="dropdown-menu">
+                            <div class="dropdown-item">會員權益</div>
+                            <div class="dropdown-item">點數兌換</div>
+                            <div class="dropdown-item">App下載</div>
+                            <div class="dropdown-item">常見問題</div>
+                        </div>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Full Width Banner -->
+        <section class="main-banner">
+            <img src="https://www.family.com.tw/Manager/MarketingBS/Content/Pic/5_1224_%E6%B5%B7%E5%BA%95%E6%92%88.jpg"
+                alt="FamilyMart Banner" class="banner-img">
+        </section>
+
+        <!-- Service Quick Links -->
+        <section class="service-quick-links container">
+            <ul class="service-list">
+                <li class="service-item highlight">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">🚚</span>
+                        <span class="service-text">寄取件服務</span>
+                    </a>
+                </li>
+                <li class="service-item">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">💰</span>
+                        <span class="service-text">代收繳費</span>
+                    </a>
+                </li>
+                <li class="service-item">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">📱</span>
+                        <span class="service-text">支付工具</span>
+                    </a>
+                </li>
+                <li class="service-item">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">♻️</span>
+                        <span class="service-text">循環杯</span>
+                    </a>
+                </li>
+                <li class="service-item">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">👔</span>
+                        <span class="service-text">潔衣家</span>
+                    </a>
+                </li>
+                <li class="service-item">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">🖨️</span>
+                        <span class="service-text">FamiPort</span>
+                    </a>
+                </li>
+                <li class="service-item">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">📸</span>
+                        <span class="service-text">相片立可得</span>
+                    </a>
+                </li>
+                <li class="service-item">
+                    <a href="#" class="service-link">
+                        <span class="service-icon">🏧</span>
+                        <span class="service-text">ATM</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+
+        <!-- Split Content: Video & News -->
+        <div class="content-split container">
+            <!-- Left: Video Section -->
+            <section class="video-section">
+                <div class="section-header">
+                    <span class="header-icon">■</span> 活动影片
+                </div>
+                <div class="video-container">
+                    <!-- Placeholder for video thumb -->
+                    <div class="video-placeholder">
+                        <div class="play-button">▶</div>
+                        <p>FamilyMart 最新活動</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right: News Section -->
+            <section class="news-section">
+                <div class="section-header">
+                    <span class="header-icon">■</span> 最新消息
+                </div>
+                <ul class="news-list">
+                    <li>
+                        <span class="tag tag-blue">公告</span>
+                        <a href="#">邀請你來「全家」投下愛心零錢！</a>
+                    </li>
+                    <li>
+                        <span class="tag tag-blue">中獎</span>
+                        <a href="#">中獎公告詳情頁面</a>
+                    </li>
+                    <li>
+                        <span class="tag tag-blue">公告</span>
+                        <a href="#">【防詐騙提醒】勿點選來路不明網站買禮物卡</a>
+                    </li>
+                    <li>
+                        <span class="tag tag-blue">公告</span>
+                        <a href="#">全家未透過非官方管道招募「全家神秘客」</a>
+                    </li>
+                    <li>
+                        <span class="tag tag-blue">公告</span>
+                        <a href="#">1/1起My FamiPay終止連線</a>
+                    </li>
+                    <li>
+                        <span class="tag tag-blue">公告</span>
+                        <a href="#">全家榮獲首屆台灣零售永續3項金獎肯定</a>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 FamilyMart Renovation Project. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
